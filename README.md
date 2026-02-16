@@ -57,3 +57,6 @@ ubuntu@ip-172-31-27-222:~/K8s_MiniKube$ kubectl get deployments -n nginx-demo
 NAME               READY   UP-TO-DATE   AVAILABLE   AGE
 nginx-deployment   2/2     2            2           3m55s
 ```
+```sh
+sudo -E kubectl port-forward service/nginx-service 80:80 -n nginx-demo --address 0.0.0.0
+```
