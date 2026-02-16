@@ -38,3 +38,22 @@ minikube start --driver=docker --vm=true
 minikube status
 kubectl get nodes
 ```
+```sh
+ubuntu@ip-172-31-27-222:~/K8s_MiniKube$ kubectl get ns
+NAME              STATUS   AGE
+default           Active   11m
+kube-node-lease   Active   11m
+kube-public       Active   11m
+kube-system       Active   11m
+nginx-demo        Active   5m54s
+ubuntu@ip-172-31-27-222:~/K8s_MiniKube$ kubectl get pods -n nginx-demo
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-59f86b59ff-hc6cl   1/1     Running   0          3m33s
+nginx-deployment-59f86b59ff-w8chs   1/1     Running   0          3m33s
+ubuntu@ip-172-31-27-222:~/K8s_MiniKube$ kubectl get service -n nginx-demo
+NAME            TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+nginx-service   NodePort   10.109.163.141   <none>        80:30007/TCP   2m27s
+ubuntu@ip-172-31-27-222:~/K8s_MiniKube$ kubectl get deployments -n nginx-demo
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   2/2     2            2           3m55s
+```
