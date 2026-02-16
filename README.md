@@ -3,8 +3,6 @@
 sudo apt update
 ```
 ```sh
-```
-```sh
 sudo apt install curl wget apt-transport-https
 ```
 ```sh
